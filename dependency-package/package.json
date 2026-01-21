@@ -1,0 +1,12 @@
+{
+  "name": "@external/dependency",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    "types": "./build/index.d.ts",
+    "default": "./build/index.module.js"
+  },
+  "main": "build/index.js",
+  "module": "build/index.module.js",
+  "types": "build/index.d.ts"
+}

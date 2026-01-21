@@ -1,0 +1,22 @@
+{
+  "name": "tsx-export-problem-mre",
+  "version": "1.0.0",
+  "description": "MRE demonstrating tsx issue with package.json exports field - transpiling source files instead of using built files",
+  "type": "module",
+  "scripts": {
+    "test:tastytrade-tsx": "tsx src/test-tastytrade.ts",
+    "test:tastytrade-node": "npm run build && node dist/test-tastytrade.js",
+    "build": "tsc",
+    "test": "npm run test:tastytrade-tsx"
+  },
+  "dependencies": {
+    "@tastytrade/api": "^6.0.1",
+    "example-package": "file:./example-package",
+    "@external/dependency": "file:./dependency-package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.14",
+    "tsx": "^4.21.0",
+    "typescript": "^5.6.3"
+  }
+}
