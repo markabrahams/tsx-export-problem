@@ -35,7 +35,7 @@ When a package has both:
 
 2. **Test with tsx using real npm package (demonstrates the issue):**
    ```bash
-   npm run test:tastytrade
+   npm run test:tastytrade-tsx
    # or: tsx src/test-tastytrade.ts
    ```
    
@@ -47,22 +47,14 @@ When a package has both:
    
    This demonstrates that tsx is transpiling the source files from `lib/` instead of using the built files from `dist/` as specified in the `exports` field.
 
-3. **Test with tsx using local package:**
+3. **Test with Node.js using real npm package:**
    ```bash
-   npm run test:tsx
-   # or: tsx src/index.ts
+   npm run test:tastytrade-node
+   # or: npx tsc && node dist/test-tastytrade.js
    ```
    
-   **Note:** With `file:` dependencies, this may work because tsx handles local packages differently. The issue manifests with **real npm packages**.
+   **Note:** By contrast to tsx, this runs without error.
 
-4. **Test with Node.js directly (shows correct behavior):**
-   ```bash
-   npm run build
-   npm run test:node
-   # or: node dist/index.js
-   ```
-   
-   **Expected output:** Works correctly because Node.js respects the `package.json` `exports` field and uses the built files from `dist/`.
 
 ## The Problem
 
@@ -152,25 +144,15 @@ When tsx transpiles the source files, it bypasses the package's intended module 
 
 ## Environment
 
-- Node.js: Any version (exports field support)
+- Node.js: 24.13.0 (exports field support)
 - tsx: 4.21.0 (tested version)
 - TypeScript: 5.6.3
 
 ## Workaround
 
 Until this is fixed in tsx, you can:
-1. Compile TypeScript first, then run with Node.js directly (as shown in `test:node`)
+1. Compile TypeScript first, then run with Node.js directly (as shown in `test:tastytrade-node`)
 2. Use `tsc` to build, then `node` to run (avoids tsx's transpilation)
 3. Avoid packages that have this structure, or ensure they don't ship TypeScript sources
 
-## Related Issues
 
-This demonstrates that `tsx` does not properly respect the `package.json` `exports` field when resolving modules, instead preferring to transpile TypeScript source files it finds in `node_modules`.
-
-### Potentially Related tsx Issues
-
-- **Issue #442**: ["Surprising module resolution behavior vs. esbuild and bun"](https://github.com/privatenumber/tsx/issues/442) - Discusses how tsx determines module type and resolves conditional exports differently than other tools
-- **Issue #714**: ["tsconfig rootDir/outDir are not used when resolving subpath imports"](https://github.com/privatenumber/tsx/issues/714) - Related to subpath import resolution
-- **Issue #696**: ["In monorepo (pnpm workspace), imported package loads no tsconfig.json"](https://github.com/privatenumber/tsx/issues/696) - Related to how tsx handles packages in monorepos
-
-**Note**: No exact match found for this specific issue (transpiling source files instead of respecting exports field). This may be a new issue to report.
